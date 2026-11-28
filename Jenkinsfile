@@ -10,8 +10,8 @@ pipeline {
         stage('Backend CI') {
             steps {
                 dir('backend') {
-                    bat 'npm install'
-                    bat 'node --check src/server.js'
+                    sh 'npm install'
+                    sh 'node --check src/server.js'
                 }
             }
         }
@@ -19,8 +19,8 @@ pipeline {
         stage('Frontend CI') {
             steps {
                 dir('frontend') {
-                    bat 'npm install'
-                    bat 'npm run build'
+                    sh 'npm install'
+                    sh 'npm run build'
                 }
             }
         }
